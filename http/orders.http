@@ -1,0 +1,21 @@
+### IntelliJ HTTP Client file. Run the app first (OrdersServiceApplication), then click the green arrow.
+
+### Create an order (saves the id for the next requests)
+POST http://localhost:8080/api/orders
+Content-Type: application/json
+
+{ "customerEmail": "asha@example.com", "total": 250.00 }
+
+> {% client.global.set("orderId", response.body.id); %}
+
+### Get the order
+GET http://localhost:8080/api/orders/{{orderId}}
+
+### List orders for a customer
+GET http://localhost:8080/api/orders?customerEmail=asha@example.com
+
+### Cancel the order
+POST http://localhost:8080/api/orders/{{orderId}}/cancel
+
+### Health (liveness / readiness)
+GET http://localhost:8080/actuator/health/liveness
